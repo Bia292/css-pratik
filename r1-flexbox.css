@@ -7,35 +7,64 @@ body {
 
 .ust-menu {
     display: flex;
-    /*justify-content: end;*/
+    flex-direction: column; /*span ve ul kisimlarini yan yana degil alt alta verdim.*/
+    gap: 25px; /*aralarina bosluk atadim*/
+    min-width: 600px; /*boylece ekran daralsa bile en fazla 600px kala kadar daralacak ve tasma olmayacak.*/
     background-color: rgb(88, 24, 24);
     color: burlywood;
     font-family: 'MedievalSharp', 'Cinzel';
     border: 3px double rgba(131, 112, 6, 0.712);
-    margin: 10px;
-    padding: 10px;
-    font-size: 2rem;
-    /*.ust-menu span{} altina ekleyecektim ama vazgecip direk ebeveny'e ekledim*/
-    
+    margin: 1rem;
+    padding: 0.5rem;
+    padding-bottom: 0;
+    /*.ust-menu span{} altina ekleyecektim ama vazgecip direk ebeveny'e ekledim*/   
 }
-/*.ust-menu span{ /span inline bir element ise niye tum alani kapliyor???/
-    display: block;
-   /span cok alan kapliyor bunu coz/ 
-}*/
-/*.ust-menu a:hover{
-    background-color: rgba(255, 255, 255, 0.15);
-    color: rgb(252, 141, 62);  /RENKLERINI UNUTMIYIM DIYE TUTUYORUM./
-}*/
+.ust-menu span{
+    align-self: center; /*.ust menu icindeki bir alanda oldugu icin ortaya almak icin align-self kullandim*/
+    font-size: 3rem;
+}
 .menu{
     display: flex;
-    /*padding: 1rem 0.5rem;*/
+    padding: 0; /*Tarayici her ul'e kendiliginden fazladan space veriyor o yuzden sifirladim.*/
+    margin: 0; /*Tarayici her ul'e kendiliginden fazladan space veriyor o yuzden sifirladim.*/
+    justify-content: space-between;
 }
 .menu>li{
     position: relative;
-    padding-bottom: 1rem;
+    font-size: 2rem; /*sadece .menu icindeki li lerimin font size'ni atamak istedim.*/
+}
+.menu>li:hover .menu-dd{
+    display: block; /*li'nin ustune gelince goster*/
+}
+.menu li{
+    list-style-type: none;
+}
+.menu a{
+    display: block; /*a elementi inline oldugu icin block yaparak alan verdim.*/
+    text-decoration: none;
+    color: bisque;
+    padding: 14px 20px; /*biraz padding verdim ki hoverlanmasi icin direk yazinin ustune degil de bir boxmis gibi box'un ustune geldiginde link etki alanina girebilsin.*/
 }
 .menu-dd{
+    display: none;
     position: absolute;
     top: 100%;
-    left: 0;
+    left: 0; /*degeri 0 verdigim de ebeveyn altindan baslamiyordu o yuzden bu sekilde yaptim.*/ /*margin ve padding problemini duzelttigim icin -40px'li duzelttim ve left: 0 verebildim.*/
+    min-width: 200px;
+    padding: 0; /*Tarayici her ul'e kendiliginden 40px veriyor o yuzden sifirladim.*/
+    margin: 0; /*Tarayici her ul'e kendiliginden 40px veriyor o yuzden sifirladim.*/
+    background-color: #311212;
+    z-index: 10;
+}
+.menu-dd li{ /*dd'nin border radiusu ile oynadim biraz.*/
+    border-bottom-left-radius: 15px;
+    border-bottom: 2px solid rgb(129, 90, 43);
+    font-size: 1rem;
+}
+.menu a:hover{
+    color: rgb(222, 213, 135);
+}
+.menu-dd a:hover{
+    background-color: rgba(255, 255, 255, 0.15);
+    color: rgb(252, 141, 62);
 }
