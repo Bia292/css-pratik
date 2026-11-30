@@ -7,8 +7,7 @@ body {
 
 .ust-menu {
     display: flex;
-    flex: row;
-    justify-content: end;
+    /*justify-content: end;*/
     background-color: rgb(88, 24, 24);
     color: burlywood;
     font-family: 'MedievalSharp', 'Cinzel';
@@ -17,9 +16,10 @@ body {
     padding: 10px;
     font-size: 2rem;
     /*.ust-menu span{} altina ekleyecektim ama vazgecip direk ebeveny'e ekledim*/
+    
 }
-/*.ust-menu span{
-    display: inline;
+/*.ust-menu span{ /span inline bir element ise niye tum alani kapliyor???/
+    display: block;
    /span cok alan kapliyor bunu coz/ 
 }*/
 /*.ust-menu a:hover{
@@ -28,8 +28,14 @@ body {
 }*/
 .menu{
     display: flex;
-    flex-direction: row;
+    /*padding: 1rem 0.5rem;*/
+}
+.menu>li{
+    position: relative;
+    padding-bottom: 1rem;
 }
 .menu-dd{
-    
+    position: absolute;
+    top: 100%;
+    left: 0;
 }
