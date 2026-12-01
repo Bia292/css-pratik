@@ -20,6 +20,7 @@ body {
     padding: 0.5rem;
     padding-bottom: 0;
     /*.ust-menu span{} altina ekleyecektim ama vazgecip direk ebeveny'e ekledim*/   
+    min-width: 200px; /*ki alan daraldikca yazilar alandan tasmasin.*/
 }
 .ust-menu span{
     align-self: center; /*.ust menu icindeki bir alanda oldugu icin ortaya almak icin align-self kullandim*/
@@ -80,7 +81,32 @@ body {
  /*.menu-dd li:first-child a:hover{ 
    border-top-right-radius: 15px; / dd menunun arkaplan color'i sag ust kisimda box disina tasiyordu. Tasmayi yok ettim. Kendi kendime buldum hatta hehe. / 
 }*/
-/*ekran kucukse sitenin uyarli olmasi icin mediaquery gerekiyor.*/
+.cards{
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    text-align: center;
+    color:cadetblue;
+    font-family: "Cinzel" , "MedievalSharp";
+    font-size: 2.5rem;
+    font-weight: bold;
+    gap: 2rem;
+    padding-top: 20px;
+    margin: 1rem;
+    height: 600px; /*gecici*/
+    align-content: center;
+}
+.the-card{
+    width: 200px;
+    padding: 10px;
+    border: 3px saddlebrown dashed;
+    border-radius: 10px 30px;
+    background-color: #311212;
+}
+
+
+
+/*ekran kucukse sitenin uyarli olmasi icin mediaquery gerekiyor. HER ZAMAN EN SONDA OLMALI*/
 @media (max-width:620px){
     .menu{
         flex-direction: column;
