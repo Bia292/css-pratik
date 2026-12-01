@@ -1,6 +1,6 @@
 * {
     box-sizing: border-box;
-}
+} /*Tarayıcının varsayılan ayarı content-box. Bu ayarda width, sadece içerik alanını ölçer; padding ve border bunun üstüne eklenir.*/
 body {
     background-image: linear-gradient(to right, rgb(13, 36, 36), rgb(20, 92, 92));
     /*arkaplan icin fancy bir renk gecisi sectim*/
@@ -12,7 +12,6 @@ body {
     display: flex;
     flex-direction: column; /*span ve ul kisimlarini yan yana degil alt alta verdim.*/
     gap: 25px; /*aralarina bosluk atadim*/
-   /* min-width: 620px; boylece ekran daralsa bile en fazla 620px kala kadar daralacak ve tasma olmayacak.*/
     background-color: rgb(88, 24, 24);
     color: burlywood;
     font-family: 'MedievalSharp', 'Cinzel';
@@ -66,7 +65,7 @@ body {
     border-bottom: 2px solid rgb(129, 90, 43);
     font-size: 1rem;
 }
-.menu-dd>li:first-child{ /*dd menu menu bottomdaki borderin ustune cikiyordu, ufak bir hile ile dd menunun ilk siradakine de ayni borderdan verdim... Yahudi akli buna da bir cozum buldu iste hehehe*/
+.menu-dd>li:first-child{ /*dd menu menu bottomdaki borderin ustune cikiyordu, ufak bir hile ile dd menunun ilk siradakine de ayni borderdan verdim...*/
     border-top: 3px double rgba(131, 112, 6, 0.712);
 }
 .menu a:hover{
@@ -81,3 +80,10 @@ body {
  /*.menu-dd li:first-child a:hover{ 
    border-top-right-radius: 15px; / dd menunun arkaplan color'i sag ust kisimda box disina tasiyordu. Tasmayi yok ettim. Kendi kendime buldum hatta hehe. / 
 }*/
+/*ekran kucukse sitenin uyarli olmasi icin mediaquery gerekiyor.*/
+@media (max-width:620px){
+    .menu{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
