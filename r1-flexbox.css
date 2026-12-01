@@ -85,6 +85,8 @@ body {
 .cards{
     display: flex;
     flex-wrap: wrap;
+    /*min-width: 0;
+    overflow-wrap: anywhere;  /R1-2 alistirmasi icin eklendi./*/
     justify-content: center;
     text-align: center;
     color:cadetblue;
@@ -119,7 +121,9 @@ body {
     border-radius: 10px 0;
     padding: 5px;
 }
-
+footer{
+    flex: 1; /*?*/
+}
 
 
 /*ekran kucukse sitenin uyarli olmasi icin mediaquery gerekiyor. HER ZAMAN EN SONDA OLMALI*/
