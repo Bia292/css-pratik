@@ -1,3 +1,6 @@
+* {
+    box-sizing: border-box;
+}
 body {
     background-image: linear-gradient(to right, rgb(13, 36, 36), rgb(20, 92, 92));
     /*arkaplan icin fancy bir renk gecisi sectim*/
@@ -9,7 +12,7 @@ body {
     display: flex;
     flex-direction: column; /*span ve ul kisimlarini yan yana degil alt alta verdim.*/
     gap: 25px; /*aralarina bosluk atadim*/
-    min-width: 600px; /*boylece ekran daralsa bile en fazla 600px kala kadar daralacak ve tasma olmayacak.*/
+   /* min-width: 620px; boylece ekran daralsa bile en fazla 620px kala kadar daralacak ve tasma olmayacak.*/
     background-color: rgb(88, 24, 24);
     color: burlywood;
     font-family: 'MedievalSharp', 'Cinzel';
@@ -55,16 +58,26 @@ body {
     margin: 0; /*Tarayici her ul'e kendiliginden 40px veriyor o yuzden sifirladim.*/
     background-color: #311212;
     z-index: 10;
+    border-radius: 0 15px 0;
+    overflow: hidden; /*box disina tasan kisimlari sakladim.*/
 }
-.menu-dd li{ /*dd'nin border radiusu ile oynadim biraz.*/
-    border-bottom-left-radius: 15px;
+.menu-dd li{ /*dd'nin border radiusu ile oynadim biraz.
+    border-bottom-left-radius: 15px;*/ /*bu ve asagidaki kod yerine .menu-dd kismina overflow ile tasan kisimlari hiddenladim.*/
     border-bottom: 2px solid rgb(129, 90, 43);
     font-size: 1rem;
+}
+.menu-dd>li:first-child{ /*dd menu menu bottomdaki borderin ustune cikiyordu, ufak bir hile ile dd menunun ilk siradakine de ayni borderdan verdim... Yahudi akli buna da bir cozum buldu iste hehehe*/
+    border-top: 3px double rgba(131, 112, 6, 0.712);
 }
 .menu a:hover{
     color: rgb(222, 213, 135);
 }
 .menu-dd a:hover{
+    /*border-bottom-left-radius: 15px;*/
     background-color: rgba(255, 255, 255, 0.15);
+
     color: rgb(252, 141, 62);
 }
+ /*.menu-dd li:first-child a:hover{ 
+   border-top-right-radius: 15px; / dd menunun arkaplan color'i sag ust kisimda box disina tasiyordu. Tasmayi yok ettim. Kendi kendime buldum hatta hehe. / 
+}*/
