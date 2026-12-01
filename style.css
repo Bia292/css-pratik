@@ -598,6 +598,85 @@ align- ile başlayanlar → çapraz eksen
    bir de auto (varsayılan: "kabın ne dediyse o").
 */
 
+/*R1.2: flex-basis, flex-grow, flex-shrink*/
+/*Temel fikir: boş alan ya da eksik alan
+
+  Tarayıcı bir flex satırını şöyle hesaplar:
+     Her eşyanın başlangıç boyutuna bakar (flex-basis)
+     Bunları toplar ve kabın genişliğiyle karşılaştırır
+     Yer artıyorsa → artan yeri flex-grow'a göre paylaştırır
+     Yer yetmiyorsa → eksik yeri flex-shrink'e göre eşyalardan keser.
+*/
+/*Üç özellik, üç soru:
+  Özellik	                Sorduğu soru	                            Varsayılan
+   flex-basis	             "Başlangıçta kaç piksel olayım?"     	    auto (width'im varsa o, yoksa içeriğim kadar)
+   flex-grow               "Artan yerden kaç pay alayım?"	            0 (büyüme!)
+   flex-shrink	           "Eksik yerden kaç pay vereyim?"	          1 (gerekirse küçül)
+*/
+/*flex-grow: artan yeri paylaşmak
+
+   Kap 600px, üç eşyanın basis'i 100'er px → toplam 300px, artan yer 300px.
+     .a { flex-grow: 1; }   / 1 pay /
+     .b { flex-grow: 2; }   / 2 pay /
+     .c { flex-grow: 0; }   / pay almaz /
+
+
+  Toplam 3 pay → 1 pay = 100px. Yani:
+
+      a: 100 + 100 = 200px
+      b: 100 + 200 = 300px
+      c: 100px (büyümez)
+*/
+/*flex-shrink: eksik yeri paylaşmak ----- Bu, logolar, ikonlar ve küçülünce bozulacak her şey için çok sık kullanılır.
+   
+  Kap küçüldü, eşyalar sığmıyor. flex-shrink kimin ne kadar küçüleceğini belirler:
+
+     .logo { flex-shrink: 0; }   / "ben asla küçülmem!" /
+*/
+/*flex-basis: başlangıç boyutu
+  
+  width'e çok benzer, ama ana eksende çalışır: row'da genişlik, column'da yükseklik gibi davranır. Flex eşyalarında width yerine flex-basis kullanmak daha doğru alışkanlıktır.
+*/
+/*⭐ flex kısayolu: o meşhur flex: 1
+
+         flex: [grow] [shrink] [basis];
+*/
+/*en çok kullanılan değerlerin gizli anlamları:
+    
+  Yazdığın	                Aslında	                     Anlamı
+   (hiçbir şey)	             0 1 auto	                    Büyüme, gerekirse küçül, içeriğin kadar başla
+   flex: 1	                 1 1 0%	                      ⭐ Sıfırdan başla, yeri herkesle eşit paylaş
+   flex: auto	               1 1 auto	                    İçeriğin kadar başla, artanı paylaş
+   flex: none	               0 0 auto	                    Ne büyü ne küçül, içeriğin kadar kal
+   flex: 0 0 200px	           —	                        Tam 200px, asla değişme
+   flex: 1 1 250px	           —	                        250px'ten başla, gerekirse büyü ya da küçül ⭐
+
+
+     flex: 1 ile flex: auto farkı çok önemli: 
+       flex: 1'de basis sıfır olduğu için uzun yazılı ve kısa yazılı eşyalar tam eşit genişlikte olur. 
+       flex: auto'da ise uzun yazılı eşya daha geniş başladığı için daha geniş kalır.
+*/
+/*🪄 margin: auto hilesi
+
+  Hatırlarsan Flexbox'ta justify-self yok demiştik. Tek bir eşyayı ana eksende itmenin yolu şu: flex eşyalarında margin: auto artan tüm boşluğu yutar.
+
+     .logo { }
+     .menu { margin-left: auto; }   / solundaki tüm boşluğu yuttu → sağa yapıştı /
+  "Logo solda, menü sağda" düzeni ve "son buton en sağda" gibi şeyler hep böyle yapılır. margin: auto (her yönden) dersen eşya kabın tam ortasına gider; 
+  ortalamanın üçüncü bir yolu daha.
+*/
+/*min-width: 0 tuzağı
+  
+  Bu, birçok geliştiricinin saatlerini yiyen bir hata. 
+  Flex eşyalarının gizli bir varsayılanı var: min-width: auto, yani "içeriğimden daha dar olamam". 
+  Bu yüzden bir eşyanın içinde bölünemeyen uzun bir şey varsa (uzun bir URL, tek parça uzun bir kelime, geniş bir tablo, white-space: nowrap bir yazı), 
+ flex-shrink ne derse desin eşya küçülmez ve kabı taşırır.
+
+  .icerik {
+     flex: 1;
+     min-width: 0;   / "içeriğimden dar olabilirim" → artık küçülebilir /
+  }
+*/
 
 /*Konu 11.1: Git ve GitHub, Kurulum 🐙*/
 

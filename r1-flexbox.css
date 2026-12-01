@@ -11,6 +11,7 @@ body {
 .ust-menu {
     display: flex;
     flex-direction: column; /*span ve ul kisimlarini yan yana degil alt alta verdim.*/
+    /*margin-left: auto; R1.2 konusu olarak ekledim*/
     gap: 25px; /*aralarina bosluk atadim*/
     background-color: rgb(88, 24, 24);
     color: burlywood;
@@ -95,7 +96,8 @@ body {
     margin: 1rem;
 }
 .the-card{
-    width: 200px;
+    /*width: 200px;*/
+    flex: 1 1 200px; /*R1.2 konusu olarak eklendi.*/
     padding: 10px;
     border: 3px saddlebrown dashed;
     border-radius: 10px 30px;
