@@ -1,0 +1,29 @@
+*{
+    box-sizing: border-box;
+}
+.kap{
+    display: flex;
+    /*width: 600px;*/
+    width: 300px;
+    text-align: center;
+}
+.esya-a, .esya-b, .esya-c{
+    border: 5px blueviolet double;
+    /*flex: 1;  KALAN ALANI KENDI ARALARINDA ESIT PAYLASTILAR*/
+    /*flex: auto; YAZISI BUYUK OLANI FAVLEYEREK BUYUDU*/
+    flex: 1;
+}
+/*.esya-a{
+    flex: 1 1 100px;
+}
+.esya-b{
+    flex: 2 1 100px;   GROW'U EN BUYUK OLAN KALAN PASTADAN DAHA FAZLA SHARE ALDI
+}
+.esya-c{
+    flex: 0 1 100px;
+}*/
+.esya-c{
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+/*diger iki box'un da box c ile buyumesinin sebebi otomatik olarak ayarli olan align-items: stretch. Bu sayede diger boxlarda ayni c ile uzuyor ve esit gorunuyor.*/
